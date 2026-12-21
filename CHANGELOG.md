@@ -1,10 +1,15 @@
 # Changelog
 
+## 1.0.5 - 2026-12-21
+
+* README: the extraction limitation now names the extractor difference as well
+  (pypdf, pdftotext and PDFium return logical order; pdfminer.six and
+  pdfplumber return visual order). Documentation only.
+
 ## 1.0.4 - 2026-12-21
 
 * README: the extraction limitation now starts with the visual/logical
-  distinction, and names the extractor difference (pypdf, poppler and PDFium
-  return logical order; pdfminer.six and pdfplumber return visual order).
+  distinction.
 * No code change. `/ActualText` marked content was measured across five
   extractors and deliberately not added: three ignore it, and the two that
   honour it return the marked string reversed, so it breaks the pure-Arabic

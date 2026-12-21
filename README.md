@@ -160,9 +160,12 @@ add_arabic_font(pdf, "Cairo", "/path/Cairo.ttf")                              # 
   string; the logical text is what you passed in, and the two are not the same
   characters in the same order. The page stores presentation forms, so a reader
   hands back U+FE70-U+FEFF, not the letters you passed in, and a literal search
-  for the logical string does not match. `pypdf` returns those forms in
-  logical order, so `unicodedata.normalize("NFKC", extracted)` gives the
-  original string back for a pure Arabic line. Mixed content moves: with
+  for the logical string does not match. Which order you get depends on the
+  extractor: `pypdf`, `pdftotext` and PDFium return the forms in logical order,
+  so `unicodedata.normalize("NFKC", extracted)` gives the original string back
+  for a pure Arabic line, while `pdfminer.six` and `pdfplumber` (which sits on
+  it) return them in visual order, so pure Arabic comes back reversed there.
+  Mixed content moves: with
   `نمت المبيعات بنسبة 27%` the number comes back at the front of the line. One
   lam-alef ligature is a single character on the page and two after NFKC, so
   character offsets do not line up. `pdftotext` keeps the order and wraps each
