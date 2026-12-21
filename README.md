@@ -155,9 +155,12 @@ add_arabic_font(pdf, "Cairo", "/path/Cairo.ttf")                              # 
 
 * ReportLab does not apply OpenType `GPOS`, so harakat cannot be positioned
   above their base letter. That is why the helpers strip them by default.
-* **Copy, search and extraction.** The page stores presentation forms, so a
-  reader hands back U+FE70-U+FEFF, not the letters you passed in, and a literal
-  search for the logical string does not match. `pypdf` returns those forms in
+* **Copy, search and extraction.** What the page shows and what the extracted
+  text says are two different strings. The visual text is the shaped, reordered
+  string; the logical text is what you passed in, and the two are not the same
+  characters in the same order. The page stores presentation forms, so a reader
+  hands back U+FE70-U+FEFF, not the letters you passed in, and a literal search
+  for the logical string does not match. `pypdf` returns those forms in
   logical order, so `unicodedata.normalize("NFKC", extracted)` gives the
   original string back for a pure Arabic line. Mixed content moves: with
   `نمت المبيعات بنسبة 27%` the number comes back at the front of the line. One
