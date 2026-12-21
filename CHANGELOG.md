@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.6 - 2026-12-21
+
+* `tests/test_extractors.py`: one pinned test per extractor (pypdf,
+  pdfminer.six, pdfplumber, pdftotext, PDFium), covering order, presentation
+  forms versus base letters, and bidi control characters. Extractors that are
+  not installed skip; CI installs all of them plus poppler.
+* README: says the extractor matrix is pinned by tests.
+
 ## 1.0.5 - 2026-12-21
 
 * README: the extraction limitation now names the extractor difference as well

@@ -174,7 +174,10 @@ add_arabic_font(pdf, "Cairo", "/path/Cairo.ttf")                              # 
   correctly prevented, but the character never reaches the page, so `می‌ز`
   extracts as `میز`. If exact extraction matters, normalize before comparing
   and do not rely on offsets.
-  `tests/test_extraction.py` pins all of this.
+  `tests/test_extraction.py` pins all of this, and `tests/test_extractors.py`
+  pins the matrix per extractor: one test each for pypdf, pdfminer.six,
+  pdfplumber, pdftotext and PDFium, so a release that flips one of them turns a
+  test red.
 * No kashida justification, no bidi mirroring of custom characters, no
   Arabic-script line breaking rules (`textwrap`-style wrapping on spaces is
   used, which is what Arabic prose needs).
