@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pdf-arabic-fix"
-version = "1.0.0"
+version = "1.0.1"
 description = "Make Arabic render correctly in generated PDFs: letter joining, lam-alef ligatures, harakat handling and bidirectional ordering, with one-call helpers for ReportLab and fpdf2."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -39,12 +39,20 @@ classifiers = [
 dependencies = ["python-bidi>=0.4.2"]
 
 [project.optional-dependencies]
-reportlab = ["reportlab>=3.6"]
+reportlab = [
+    "reportlab>=3.6,<4.3; python_version < '3.10'",
+    "reportlab>=3.6; python_version >= '3.10'",
+]
 fpdf2 = ["fpdf2>=2.7"]
-all = ["reportlab>=3.6", "fpdf2>=2.7"]
+all = [
+    "reportlab>=3.6,<4.3; python_version < '3.10'",
+    "reportlab>=3.6; python_version >= '3.10'",
+    "fpdf2>=2.7",
+]
 dev = [
     "pytest>=7",
-    "reportlab>=3.6",
+    "reportlab>=3.6,<4.3; python_version < '3.10'",
+    "reportlab>=3.6; python_version >= '3.10'",
     "fpdf2>=2.7",
     "arabic-reshaper>=3.0",
     "build>=1.0",

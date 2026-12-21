@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 - 2026-12-21
+
+* Pin `reportlab` below 4.3 on Python 3.9 in the `reportlab`, `all` and `dev`
+  extras. ReportLab's newer releases require Python 3.10+, and on 3.9 pip
+  installed one that raises `ImportError` on import. The package code is
+  unchanged.
+
 ## 1.0.0 - 2026-12-21
 
 First release.
