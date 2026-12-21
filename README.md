@@ -121,7 +121,8 @@ pdf-arabic-fix demo -o before-after.pdf       # build the page shown at the top
   letter (`بالله`), when the word continues after the heh (`اللهم`), and when a
   mark sits inside the sequence, so nothing is swallowed.
 * **ZWNJ.** A zero-width non-joiner stops the join without being drawn and
-  without becoming a space, so Persian `می‌ز` keeps its shape.
+  without becoming a space, so Persian `می‌ز` keeps its shape. The character
+  itself is not kept: it is not on the page, so it is not in extracted text.
 * **Harakat.** Marks are transparent to joining, so `بَيْت` joins exactly like
   `بيت`. `tashkeel="strip"` removes them. The ReportLab and fpdf2 helpers strip
   them by default, because both advance the pen by each glyph's own width and
@@ -162,8 +163,11 @@ add_arabic_font(pdf, "Cairo", "/path/Cairo.ttf")                              # 
   `نمت المبيعات بنسبة 27%` the number comes back at the front of the line. One
   lam-alef ligature is a single character on the page and two after NFKC, so
   character offsets do not line up. `pdftotext` keeps the order and wraps each
-  run in bidi control characters instead. If exact extraction matters,
-  normalize before comparing and do not rely on offsets.
+  run in bidi control characters instead. A ZWNJ is dropped before drawing,
+  because it is a zero-width control with no glyph of its own: the join is
+  correctly prevented, but the character never reaches the page, so `می‌ز`
+  extracts as `میز`. If exact extraction matters, normalize before comparing
+  and do not rely on offsets.
   `tests/test_extraction.py` pins all of this.
 * No kashida justification, no bidi mirroring of custom characters, no
   Arabic-script line breaking rules (`textwrap`-style wrapping on spaces is

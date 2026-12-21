@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.3 - 2026-12-21
+
+* Extraction tests for Persian (گ چ پ ژ round-trip exactly, same as Arabic)
+  and for ZWNJ: the join is prevented, the character itself is not preserved.
+* The mixed-direction test now pins the exact extracted order instead of a
+  prefix, so a future change has to move a pinned expectation on purpose.
+* README: the ZWNJ loss in extracted text is documented with the extraction
+  limitation.
+
 ## 1.0.2 - 2026-12-21
 
 * Round-trip tests (`tests/test_extraction.py`): generate with
