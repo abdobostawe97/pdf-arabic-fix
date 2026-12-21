@@ -120,6 +120,8 @@ pdf-arabic-fix demo -o before-after.pdf       # build the page shown at the top
   (`والله` too). It is skipped when the alef is already joined to the previous
   letter (`بالله`), when the word continues after the heh (`اللهم`), and when a
   mark sits inside the sequence, so nothing is swallowed.
+* **ZWNJ.** A zero-width non-joiner stops the join without being drawn and
+  without becoming a space, so Persian `می‌ز` keeps its shape.
 * **Harakat.** Marks are transparent to joining, so `بَيْت` joins exactly like
   `بيت`. `tashkeel="strip"` removes them. The ReportLab and fpdf2 helpers strip
   them by default, because both advance the pen by each glyph's own width and
@@ -152,6 +154,17 @@ add_arabic_font(pdf, "Cairo", "/path/Cairo.ttf")                              # 
 
 * ReportLab does not apply OpenType `GPOS`, so harakat cannot be positioned
   above their base letter. That is why the helpers strip them by default.
+* **Copy, search and extraction.** The page stores presentation forms, so a
+  reader hands back U+FE70-U+FEFF, not the letters you passed in, and a literal
+  search for the logical string does not match. `pypdf` returns those forms in
+  logical order, so `unicodedata.normalize("NFKC", extracted)` gives the
+  original string back for a pure Arabic line. Mixed content moves: with
+  `نمت المبيعات بنسبة 27%` the number comes back at the front of the line. One
+  lam-alef ligature is a single character on the page and two after NFKC, so
+  character offsets do not line up. `pdftotext` keeps the order and wraps each
+  run in bidi control characters instead. If exact extraction matters,
+  normalize before comparing and do not rely on offsets.
+  `tests/test_extraction.py` pins all of this.
 * No kashida justification, no bidi mirroring of custom characters, no
   Arabic-script line breaking rules (`textwrap`-style wrapping on spaces is
   used, which is what Arabic prose needs).
@@ -190,6 +203,10 @@ pytest
 The shaping tests cross-check every word in a corpus against
 [`arabic-reshaper`](https://github.com/AVVA/arabic-reshaper), an independent
 implementation, so a regression in the joining table fails the suite.
+
+The extraction tests generate a PDF with `draw_paragraph`, read it back with
+`pypdf`, and compare against the input after NFKC. They pass for pure Arabic,
+and the cases that do not round-trip are pinned as tests rather than hidden.
 
 ## License
 

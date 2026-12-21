@@ -165,3 +165,19 @@ def test_matches_arabic_reshaper_without_ligatures():
     )
     for word in WORDS:
         assert reshape(word, ligatures=False) == oracle.reshape(word), word
+
+def test_persian_letters_join():
+    # گ چ پ ژ sit in the Arabic Supplement and Presentation Forms blocks
+    assert [ord(c) for c in reshape("گچ")] == [0xFB94, 0xFB7B]  # gaf initial, cheh final
+    shaped = reshape("پژوهش")
+    assert all(0xFB50 <= ord(c) <= 0xFEFF for c in shaped)
+
+
+def test_zwnj_prevents_joining_without_becoming_a_space():
+    joined = reshape("میز")          # meem, farsi yeh, zain
+    separated = reshape("می\u200cز")  # the same word with a ZWNJ after the yeh
+    assert "\u200c" not in separated   # the control character is not drawn
+    assert " " not in separated        # and it is not turned into a space
+    assert separated != joined         # but it does stop the join
+    assert [ord(c) for c in separated] == [0xFEE3, 0xFBFD, 0xFEAF]  # all isolated
+    assert [ord(c) for c in joined] == [0xFEE3, 0xFBFF, 0xFEB0]    # yeh medial, zain final

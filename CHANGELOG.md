@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.2 - 2026-12-21
+
+* Round-trip tests (`tests/test_extraction.py`): generate with
+  `draw_paragraph`, extract with `pypdf`, compare after NFKC. They pin what
+  actually comes back, including the mixed-direction case and the lam-alef
+  offset shift.
+* Persian coverage: gaf, cheh, peh and jeh joining, and ZWNJ stopping a join
+  without being drawn or turned into a space.
+* README: documented the copy/search/extraction limitation, and ZWNJ support.
+
 ## 1.0.1 - 2026-12-21
 
 * Pin `reportlab` below 4.3 on Python 3.9 in the `reportlab`, `all` and `dev`
