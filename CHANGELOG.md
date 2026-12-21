@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.4 - 2026-12-21
+
+* README: the extraction limitation now starts with the visual/logical
+  distinction, and names the extractor difference (pypdf, poppler and PDFium
+  return logical order; pdfminer.six and pdfplumber return visual order).
+* No code change. `/ActualText` marked content was measured across five
+  extractors and deliberately not added: three ignore it, and the two that
+  honour it return the marked string reversed, so it breaks the pure-Arabic
+  case that works today.
+
 ## 1.0.3 - 2026-12-21
 
 * Extraction tests for Persian (گ چ پ ژ round-trip exactly, same as Arabic)
